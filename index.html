@@ -3,313 +3,336 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tharini Vannia Kumar | Portfolio</title>
+  <title>Tharini Vannia Kumar | Data Science & ML</title>
+  <meta name="description" content="Portfolio of Tharini Vannia Kumar, final year Data Science student at Monash University Malaysia." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --purple: #7c3aed;
-      --purple-light: #a78bfa;
-      --purple-dark: #4c1d95;
-      --bg: #0d0d14;
-      --bg2: #13131f;
-      --bg3: #1a1a2e;
-      --text: #e2e2f0;
-      --text-muted: #8888aa;
-      --border: #2a2a45;
+      --paper: #FAFAF6;
+      --paper-alt: #F1EFE6;
+      --paper-raised: #FFFFFF;
+      --ink: #1C1E1B;
+      --ink-muted: #66695F;
+      --line: #DEDACB;
+      --accent: #1F6F54;
+      --accent-soft: #E4EEE7;
+
+      --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: inherit; }
+    ::selection { background: var(--accent-soft); color: var(--ink); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     /* NAV */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      background: rgba(13,13,20,0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(250,250,246,0.9);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
       z-index: 100;
-      padding: 0 40px;
+      padding: 0 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
+      height: 58px;
     }
     .nav-logo {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--purple-light);
-      letter-spacing: 1px;
-    }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
+      font-family: var(--font-mono);
       font-size: 14px;
-      transition: color 0.2s;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.02em;
     }
-    .nav-links a:hover { color: var(--purple-light); }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); border-color: var(--accent); }
+
+    /* SHARED */
+    section, .div-section { padding: 96px 48px; max-width: 980px; margin: 0 auto; scroll-margin-top: 58px; }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 44px;
+      color: var(--ink);
+    }
+
+    /* SPEC CARD: signature element, reused for hero / about stats / contact */
+    .spec-card {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--paper-raised);
+    }
+    .spec-row {
+      display: flex;
+      gap: 18px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      width: 84px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .spec-value {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .spec-value a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .spec-value a:hover { text-decoration-color: var(--accent); color: var(--accent); }
 
     /* HERO */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 80px 40px 60px;
-      background: radial-gradient(ellipse at 50% 40%, rgba(124,58,237,0.15) 0%, transparent 70%);
+      padding: 150px 48px 90px;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 56px;
+      align-items: start;
     }
-    .hero-content { max-width: 700px; }
-    .hero-greeting {
-      font-size: 14px;
-      color: var(--purple-light);
-      letter-spacing: 3px;
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: 56px;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 0%, var(--purple-light) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-tagline {
-      font-size: 20px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-    .hero-sub {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 40px;
-    }
-    .hero-sub span {
-      color: var(--purple-light);
+      font-family: var(--font-display);
+      font-size: 48px;
       font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 10px;
     }
-    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-role {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+    .hero-intro {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 46ch;
+      margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn {
-      padding: 12px 28px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 11px 22px;
+      font-family: var(--font-mono);
+      font-size: 13px;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
       cursor: pointer;
-      border: none;
+      border: 1px solid var(--ink);
     }
     .btn-primary {
-      background: var(--purple);
-      color: #fff;
+      background: var(--ink);
+      color: var(--paper);
     }
-    .btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
     .btn-outline {
       background: transparent;
-      color: var(--purple-light);
-      border: 1.5px solid var(--purple);
+      color: var(--ink);
     }
-    .btn-outline:hover { background: rgba(124,58,237,0.1); transform: translateY(-1px); }
-
-    /* SECTIONS */
-    section { padding: 80px 40px; max-width: 1000px; margin: 0 auto; }
-    .section-label {
-      font-size: 12px;
-      color: var(--purple-light);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: 36px;
-      font-weight: 700;
-      margin-bottom: 48px;
-      color: #fff;
-    }
-    .section-title span { color: var(--purple-light); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ABOUT */
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 56px;
       align-items: start;
     }
     .about-text p {
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 16px;
-      line-height: 1.8;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      margin-bottom: 18px;
     }
-    .about-text p span { color: var(--purple-light); font-weight: 600; }
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .stat-card {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-    }
-    .stat-number {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--purple-light);
-    }
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
+    .about-text p strong { color: var(--ink); font-weight: 600; }
 
     /* SKILLS */
-    #skills { background: var(--bg2); max-width: 100%; padding: 80px 40px; }
-    .skills-inner { max-width: 1000px; margin: 0 auto; }
-    .skills-grid {
+    #skills { background: var(--paper-alt); max-width: 100%; }
+    .skills-inner { max-width: 980px; margin: 0 auto; }
+    .skills-list { border-top: 1px solid var(--line); }
+    .skill-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .skill-category {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .skill-category h4 {
-      font-size: 13px;
-      color: var(--purple-light);
-      letter-spacing: 1px;
+    .skill-row h4 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      padding-top: 2px;
     }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      background: rgba(124,58,237,0.15);
-      color: var(--purple-light);
-      border: 1px solid rgba(124,58,237,0.3);
-      border-radius: 6px;
-      padding: 4px 12px;
-      font-size: 13px;
-    }
+    .skill-items { color: var(--ink-muted); font-size: 15px; }
+    .skill-items span { color: var(--ink); }
 
     /* PROJECTS */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-    }
+    .projects-list { display: flex; flex-direction: column; gap: 0; }
     .project-card {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      transition: border-color 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 24px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .project-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-4px);
+    .project-card:first-child { padding-top: 0; }
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding-top: 4px;
     }
-    .project-icon { font-size: 32px; margin-bottom: 16px; }
+    .project-index span {
+      display: block;
+      margin-top: 6px;
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      writing-mode: horizontal-tb;
+    }
     .project-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
     }
     .project-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 20px;
-      flex: 1;
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      max-width: 62ch;
     }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .project-metrics {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 6px 12px;
+      margin-bottom: 16px;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .project-tag {
-      background: rgba(124,58,237,0.12);
-      color: var(--purple-light);
-      border-radius: 4px;
-      padding: 3px 10px;
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
     }
     .project-link {
-      color: var(--purple-light);
+      font-family: var(--font-mono);
+      color: var(--ink);
       text-decoration: none;
       font-size: 13px;
-      font-weight: 600;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: gap 0.2s;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.15s, border-color 0.15s;
     }
-    .project-link:hover { gap: 10px; }
+    .project-link:hover { color: var(--accent); border-color: var(--accent); }
 
     /* CONTACT */
-    #contact { background: var(--bg2); max-width: 100%; padding: 80px 40px; }
-    .contact-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
-    .contact-inner .section-title { margin-bottom: 16px; }
+    #contact { background: var(--paper-alt); max-width: 100%; }
+    .contact-inner { max-width: 980px; margin: 0 auto; }
     .contact-sub {
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 40px;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      margin-bottom: 36px;
+      max-width: 52ch;
     }
-    .contact-links {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .contact-card {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 32px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
-      transition: border-color 0.2s, transform 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .contact-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-2px);
-      color: var(--purple-light);
-    }
+    .contact-inner .spec-card { max-width: 440px; }
 
     /* FOOTER */
     footer {
       text-align: center;
-      padding: 24px;
-      color: var(--text-muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
+      padding: 28px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border-top: 1px solid var(--line);
     }
 
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 36px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 120px; }
       .about-grid { grid-template-columns: 1fr; }
+      .skill-row { grid-template-columns: 1fr; gap: 6px; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-index { display: flex; align-items: center; gap: 10px; }
+      .project-index span { margin-top: 0; }
+    }
+    @media (max-width: 640px) {
       nav { padding: 0 20px; }
       .nav-links { gap: 16px; }
-      section { padding: 60px 20px; }
+      section, .div-section { padding: 64px 20px; }
+      .hero { padding: 110px 20px 56px; }
+      .hero h1 { font-size: 34px; }
+      .section-title { font-size: 26px; }
     }
   </style>
 </head>
@@ -317,115 +340,98 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">TVK</div>
+  <div class="nav-logo">tharini<span>_</span>vk</div>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <p class="hero-greeting">Hello, I'm</p>
+<section class="hero" aria-label="Introduction">
+  <div>
+    <p class="hero-eyebrow">Portfolio</p>
     <h1>Tharini Vannia Kumar</h1>
-    <p class="hero-tagline">Data Science & ML Enthusiast</p>
-    <p class="hero-sub">Final Year Student at <span>Monash University Malaysia</span> · Petaling Jaya, Selangor</p>
+    <p class="hero-role">Data Science &amp; Machine Learning</p>
+    <p class="hero-intro">Final-year Data Science student building end-to-end ML projects, from messy, real-world data to a model someone outside the field can actually use.</p>
     <div class="hero-btns">
-      <a href="#projects" class="btn btn-primary">View My Projects</a>
-      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </div>
+  <div class="spec-card">
+    <div class="spec-row">
+      <div class="spec-label">Role</div>
+      <div class="spec-value">Final year BSc Data Science, Monash University Malaysia</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">Base</div>
+      <div class="spec-value">Petaling Jaya, Selangor, MY</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">Status</div>
+      <div class="spec-value">Open to internship opportunities</div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about">
-  <p class="section-label">About Me</p>
-  <h2 class="section-title">Who I <span>Am</span></h2>
+  <p class="section-label">About</p>
+  <h2 class="section-title">Who I am</h2>
   <div class="about-grid">
     <div class="about-text">
-      <p>
-        I'm a <span>final year Data Science student</span> at Monash University Malaysia with a passion for turning raw data into meaningful insights that drive real business decisions.
-      </p>
-      <p>
-        I started with the basics of Python and have since built end-to-end data science projects covering <span>exploratory data analysis, machine learning, customer segmentation</span>, and interactive web applications using Streamlit.
-      </p>
-      <p>
-        I enjoy the full pipeline — from cleaning messy data to building models and presenting findings in a way that non-technical stakeholders can understand.
-      </p>
+      <p>I'm in my final year of a <strong>BSc in Data Science</strong> at Monash University Malaysia. Most of what I know I've picked up by building, starting from basic Python scripts and working up to full analysis pipelines.</p>
+      <p>I like the parts of the job that don't get talked about as much: cleaning inconsistent data, checking whether a model's accuracy is actually meaningful and writing results up so someone outside the field can use them.</p>
     </div>
-    <div class="about-stats">
-      <div class="stat-card">
-        <div class="stat-number">3+</div>
-        <div class="stat-label">Projects Built</div>
+    <div class="spec-card">
+      <div class="spec-row">
+        <div class="spec-label">Projects</div>
+        <div class="spec-value">3 shipped end-to-end</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-number">1M+</div>
-        <div class="stat-label">Rows Analysed</div>
+      <div class="spec-row">
+        <div class="spec-label">Data</div>
+        <div class="spec-value">1M+ rows analysed</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-number">5</div>
-        <div class="stat-label">ML Models Used</div>
+      <div class="spec-row">
+        <div class="spec-label">Models</div>
+        <div class="spec-value">5 ML models trained &amp; compared</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-number">2</div>
-        <div class="stat-label">Streamlit Apps</div>
+      <div class="spec-row">
+        <div class="spec-label">Apps</div>
+        <div class="spec-value">2 deployed on Streamlit</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
-<div id="skills">
-  <div class="skills-inner">
-    <p class="section-label">What I Know</p>
-    <h2 class="section-title">Skills & <span>Tools</span></h2>
-    <div class="skills-grid">
-      <div class="skill-category">
+<div id="skills" class="div-section-wrap">
+  <div class="skills-inner div-section">
+    <p class="section-label">What I know</p>
+    <h2 class="section-title">Skills &amp; tools</h2>
+    <div class="skills-list">
+      <div class="skill-row">
         <h4>Languages</h4>
-        <div class="skill-tags">
-          <span class="tag">Python</span>
-          <span class="tag">R</span>
-          <span class="tag">SQL</span>
-        </div>
+        <div class="skill-items"><span>Python</span>, R, SQL</div>
       </div>
-      <div class="skill-category">
-        <h4>Data Analysis</h4>
-        <div class="skill-tags">
-          <span class="tag">Pandas</span>
-          <span class="tag">NumPy</span>
-          <span class="tag">EDA</span>
-          <span class="tag">Feature Engineering</span>
-        </div>
+      <div class="skill-row">
+        <h4>Data analysis</h4>
+        <div class="skill-items"><span>Pandas</span>, NumPy, exploratory data analysis, feature engineering</div>
       </div>
-      <div class="skill-category">
-        <h4>Machine Learning</h4>
-        <div class="skill-tags">
-          <span class="tag">Scikit-learn</span>
-          <span class="tag">Random Forest</span>
-          <span class="tag">SVM</span>
-          <span class="tag">K-Means</span>
-          <span class="tag">GridSearchCV</span>
-        </div>
+      <div class="skill-row">
+        <h4>Machine learning</h4>
+        <div class="skill-items"><span>Scikit-learn</span>, random forest, SVM, K-means, GridSearchCV</div>
       </div>
-      <div class="skill-category">
+      <div class="skill-row">
         <h4>Visualisation</h4>
-        <div class="skill-tags">
-          <span class="tag">Matplotlib</span>
-          <span class="tag">Seaborn</span>
-          <span class="tag">Streamlit</span>
-        </div>
+        <div class="skill-items"><span>Matplotlib</span>, Seaborn, Streamlit</div>
       </div>
-      <div class="skill-category">
+      <div class="skill-row">
         <h4>Tools</h4>
-        <div class="skill-tags">
-          <span class="tag">VSCode</span>
-          <span class="tag">Jupyter</span>
-          <span class="tag">GitHub</span>
-          <span class="tag">Kaggle</span>
-        </div>
+        <div class="skill-items"><span>VS Code</span>, Jupyter, GitHub, Kaggle</div>
       </div>
     </div>
   </div>
@@ -433,84 +439,90 @@
 
 <!-- PROJECTS -->
 <section id="projects">
-  <p class="section-label">What I've Built</p>
-  <h2 class="section-title">My <span>Projects</span></h2>
-  <div class="projects-grid">
+  <p class="section-label">What I've built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-list">
 
     <div class="project-card">
-      <div class="project-icon">🎵</div>
-      <div class="project-title">Spotify Popularity Analysis</div>
-      <div class="project-desc">
-        Exploratory data analysis and machine learning on 114,000 Spotify tracks. Analysed audio features like energy, danceability, and loudness to predict track popularity using Random Forest classification with 86% accuracy.
+      <div class="project-index">01<span>Classification</span></div>
+      <div>
+        <div class="project-title">Spotify Popularity Analysis</div>
+        <p class="project-desc">Exploratory analysis on Spotify tracks, looking at audio features like energy, danceability, and loudness. Trained a random forest classifier to predict track popularity from those features.</p>
+        <div class="project-metrics">accuracy = 86%</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Pandas</span>
+          <span class="project-tag">Seaborn</span>
+          <span class="project-tag">Random Forest</span>
+          <span class="project-tag">EDA</span>
+        </div>
+        <a href="https://github.com/ThariniVK/spotify-popularity-analysis" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
       </div>
-      <div class="project-tags">
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Pandas</span>
-        <span class="project-tag">Seaborn</span>
-        <span class="project-tag">Random Forest</span>
-        <span class="project-tag">EDA</span>
-      </div>
-      <a href="https://github.com/ThariniVK/spotify-popularity-analysis" target="_blank" class="project-link">View on GitHub →</a>
     </div>
 
     <div class="project-card">
-      <div class="project-icon">📉</div>
-      <div class="project-title">Customer Churn Prediction</div>
-      <div class="project-desc">
-        Built and compared 5 machine learning models (LR, KNN, SVM, Decision Tree, Random Forest) with GridSearchCV hyperparameter tuning. Deployed as an interactive Streamlit web app that predicts churn in real time.
+      <div class="project-index">02<span>Classification</span></div>
+      <div>
+        <div class="project-title">Customer Churn Prediction</div>
+        <p class="project-desc">Built and compared five classification models (logistic regression, KNN, SVM, decision tree, and random forest) with GridSearchCV for hyperparameter tuning. Deployed the best model as a Streamlit app that predicts churn in real time.</p>
+        <div class="project-metrics">models compared = 5 · tuning = GridSearchCV</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Scikit-learn</span>
+          <span class="project-tag">SVM</span>
+          <span class="project-tag">GridSearchCV</span>
+          <span class="project-tag">Streamlit</span>
+        </div>
+        <a href="https://github.com/ThariniVK/customer-churn-prediction" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
       </div>
-      <div class="project-tags">
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Scikit-learn</span>
-        <span class="project-tag">SVM</span>
-        <span class="project-tag">GridSearchCV</span>
-        <span class="project-tag">Streamlit</span>
-      </div>
-      <a href="https://github.com/ThariniVK/customer-churn-prediction" target="_blank" class="project-link">View on GitHub →</a>
     </div>
 
     <div class="project-card">
-      <div class="project-icon">🛍️</div>
-      <div class="project-title">RFM Customer Segmentation</div>
-      <div class="project-desc">
-        Segmented 5,881 customers from 1M+ transactions using RFM analysis (Recency, Frequency, Monetary). Applied K-Means clustering to validate segments. Champions (29% of customers) drive 80.8% of total revenue.
+      <div class="project-index">03<span>Clustering</span></div>
+      <div>
+        <div class="project-title">RFM Customer Segmentation</div>
+        <p class="project-desc">Segmented customers using RFM analysis (recency, frequency, monetary value), then applied K-means clustering to validate the segments. Champions, the smallest segment, turned out to drive most of the revenue.</p>
+        <div class="project-metrics">customers = 5,881 · transactions = 1M+ · champions' share of revenue = 80.8%</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Pandas</span>
+          <span class="project-tag">K-Means</span>
+          <span class="project-tag">Streamlit</span>
+          <span class="project-tag">Openpyxl</span>
+        </div>
+        <a href="https://github.com/ThariniVK/rfm-customer-segmentation" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
       </div>
-      <div class="project-tags">
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Pandas</span>
-        <span class="project-tag">K-Means</span>
-        <span class="project-tag">Streamlit</span>
-        <span class="project-tag">Openpyxl</span>
-      </div>
-      <a href="https://github.com/ThariniVK/rfm-customer-segmentation" target="_blank" class="project-link">View on GitHub →</a>
     </div>
 
   </div>
 </section>
 
 <!-- CONTACT -->
-<div id="contact">
-  <div class="contact-inner">
-    <p class="section-label">Get In Touch</p>
-    <h2 class="section-title">Let's <span>Connect</span></h2>
-    <p class="contact-sub">I'm currently open to internship opportunities. Feel free to reach out!</p>
-    <div class="contact-links">
-      <a href="https://www.linkedin.com/in/tharini-vannia-kumar" target="_blank" class="contact-card">
-        💼 LinkedIn
-      </a>
-      <a href="https://github.com/ThariniVK" target="_blank" class="contact-card">
-        🐙 GitHub
-      </a>
-      <a href="mailto:vktharini@gmail.com" class="contact-card">
-        ✉️ vktharini@gmail.com
-      </a>
+<div id="contact" class="div-section-wrap">
+  <div class="contact-inner div-section">
+    <p class="section-label">Get in touch</p>
+    <h2 class="section-title">Let's connect</h2>
+    <p class="contact-sub">I'm currently open to internship opportunities. Feel free to reach out.</p>
+    <div class="spec-card">
+      <div class="spec-row">
+        <div class="spec-label">Email</div>
+        <div class="spec-value"><a href="mailto:vktharini@gmail.com">vktharini@gmail.com</a></div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-label">LinkedIn</div>
+        <div class="spec-value"><a href="https://www.linkedin.com/in/tharini-vannia-kumar" target="_blank" rel="noopener">linkedin.com/in/tharini-vannia-kumar</a></div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-label">GitHub</div>
+        <div class="spec-value"><a href="https://github.com/ThariniVK" target="_blank" rel="noopener">github.com/ThariniVK</a></div>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2025 Tharini Vannia Kumar · Built with HTML & CSS · Hosted on GitHub Pages</p>
+  <p>© 2026 Tharini Vannia Kumar · Built with HTML &amp; CSS · Hosted on GitHub Pages</p>
 </footer>
 
 </body>
