@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tharini Vannia Kumar | Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --purple: #7c3aed;
+      --purple-light: #a78bfa;
+      --purple-dark: #4c1d95;
+      --bg: #0d0d14;
+      --bg2: #13131f;
+      --bg3: #1a1a2e;
+      --text: #e2e2f0;
+      --text-muted: #8888aa;
+      --border: #2a2a45;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(13,13,20,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--purple-light);
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--purple-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px 60px;
+      background: radial-gradient(ellipse at 50% 40%, rgba(124,58,237,0.15) 0%, transparent 70%);
+    }
+    .hero-content { max-width: 700px; }
+    .hero-greeting {
+      font-size: 14px;
+      color: var(--purple-light);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--purple-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-tagline {
+      font-size: 20px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+    .hero-sub span {
+      color: var(--purple-light);
+      font-weight: 600;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--purple-light);
+      border: 1.5px solid var(--purple);
+    }
+    .btn-outline:hover { background: rgba(124,58,237,0.1); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 80px 40px; max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px;
+      color: var(--purple-light);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 48px;
+      color: #fff;
+    }
+    .section-title span { color: var(--purple-light); }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+    .about-text p span { color: var(--purple-light); font-weight: 600; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--bg2); max-width: 100%; padding: 80px 40px; }
+    .skills-inner { max-width: 1000px; margin: 0 auto; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .skill-category {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .skill-category h4 {
+      font-size: 13px;
+      color: var(--purple-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: rgba(124,58,237,0.15);
+      color: var(--purple-light);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 13px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-4px);
+    }
+    .project-icon { font-size: 32px; margin-bottom: 16px; }
+    .project-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .project-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .project-tag {
+      background: rgba(124,58,237,0.12);
+      color: var(--purple-light);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 12px;
+    }
+    .project-link {
+      color: var(--purple-light);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 10px; }
+
+    /* CONTACT */
+    #contact { background: var(--bg2); max-width: 100%; padding: 80px 40px; }
+    .contact-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .contact-inner .section-title { margin-bottom: 16px; }
+    .contact-sub {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+    .contact-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .contact-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 32px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px);
+      color: var(--purple-light);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .about-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      section { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TVK</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-greeting">Hello, I'm</p>
+    <h1>Tharini Vannia Kumar</h1>
+    <p class="hero-tagline">Data Science & ML Enthusiast</p>
+    <p class="hero-sub">Final Year Student at <span>Monash University Malaysia</span> · Petaling Jaya, Selangor</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <h2 class="section-title">Who I <span>Am</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <span>final year Data Science student</span> at Monash University Malaysia with a passion for turning raw data into meaningful insights that drive real business decisions.
+      </p>
+      <p>
+        I started with the basics of Python and have since built end-to-end data science projects covering <span>exploratory data analysis, machine learning, customer segmentation</span>, and interactive web applications using Streamlit.
+      </p>
+      <p>
+        I enjoy the full pipeline — from cleaning messy data to building models and presenting findings in a way that non-technical stakeholders can understand.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1M+</div>
+        <div class="stat-label">Rows Analysed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">ML Models Used</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Streamlit Apps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div class="skills-inner">
+    <p class="section-label">What I Know</p>
+    <h2 class="section-title">Skills & <span>Tools</span></h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">R</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4>Data Analysis</h4>
+        <div class="skill-tags">
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Feature Engineering</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4>Machine Learning</h4>
+        <div class="skill-tags">
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Random Forest</span>
+          <span class="tag">SVM</span>
+          <span class="tag">K-Means</span>
+          <span class="tag">GridSearchCV</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4>Visualisation</h4>
+        <div class="skill-tags">
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+          <span class="tag">Streamlit</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h4>Tools</h4>
+        <div class="skill-tags">
+          <span class="tag">VSCode</span>
+          <span class="tag">Jupyter</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Kaggle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">What I've Built</p>
+  <h2 class="section-title">My <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🎵</div>
+      <div class="project-title">Spotify Popularity Analysis</div>
+      <div class="project-desc">
+        Exploratory data analysis and machine learning on 114,000 Spotify tracks. Analysed audio features like energy, danceability, and loudness to predict track popularity using Random Forest classification with 86% accuracy.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Pandas</span>
+        <span class="project-tag">Seaborn</span>
+        <span class="project-tag">Random Forest</span>
+        <span class="project-tag">EDA</span>
+      </div>
+      <a href="https://github.com/ThariniVK/spotify-popularity-analysis" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📉</div>
+      <div class="project-title">Customer Churn Prediction</div>
+      <div class="project-desc">
+        Built and compared 5 machine learning models (LR, KNN, SVM, Decision Tree, Random Forest) with GridSearchCV hyperparameter tuning. Deployed as an interactive Streamlit web app that predicts churn in real time.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Scikit-learn</span>
+        <span class="project-tag">SVM</span>
+        <span class="project-tag">GridSearchCV</span>
+        <span class="project-tag">Streamlit</span>
+      </div>
+      <a href="https://github.com/ThariniVK/customer-churn-prediction" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🛍️</div>
+      <div class="project-title">RFM Customer Segmentation</div>
+      <div class="project-desc">
+        Segmented 5,881 customers from 1M+ transactions using RFM analysis (Recency, Frequency, Monetary). Applied K-Means clustering to validate segments. Champions (29% of customers) drive 80.8% of total revenue.
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Pandas</span>
+        <span class="project-tag">K-Means</span>
+        <span class="project-tag">Streamlit</span>
+        <span class="project-tag">Openpyxl</span>
+      </div>
+      <a href="https://github.com/ThariniVK/rfm-customer-segmentation" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <p class="contact-sub">I'm currently open to internship opportunities. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/tharini-vannia-kumar" target="_blank" class="contact-card">
+        💼 LinkedIn
+      </a>
+      <a href="https://github.com/ThariniVK" target="_blank" class="contact-card">
+        🐙 GitHub
+      </a>
+      <a href="mailto:vktharini@gmail.com" class="contact-card">
+        ✉️ vktharini@gmail.com
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Tharini Vannia Kumar · Built with HTML & CSS · Hosted on GitHub Pages</p>
+</footer>
+
+</body>
+</html>
